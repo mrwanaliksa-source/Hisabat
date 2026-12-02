@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getContext, canManage } from "@/lib/context";
 import { dict, getLang, money } from "@/lib/i18n";
-import { decideCustody } from "../actions";
+import { decideCustody, deleteCustody } from "../actions";
 import { SettleForm } from "./SettleForm";
 
 type Params = Promise<{ id: string }>;
@@ -46,7 +46,20 @@ export default async function CustodyDetail({ params, searchParams }: { params: 
           <h1 className="page-title">{c.holder_name} · <span className="num">{money(c.amount)}</span></h1>
           <p className="muted">{c.purpose}</p>
         </div>
-        <span className={`chip big cs-${c.status}`}>{t.cus.st[c.status as keyof typeof t.cus.st]}</span>
+        <div className="actions">
+          {role === "admin" && (
+            <details className="inline-menu">
+              <summary className="btn ghost sm danger" data-act="del-custody-open">{t.cus.del}</summary>
+              <form action={deleteCustody} className="stack pop">
+                <input type="hidden" name="id" value={c.id} />
+                <p className="muted small">{t.cus.delHint}</p>
+                <input name="reason" required placeholder={t.exp.reason} />
+                <button className="btn primary sm danger-fill" data-act="del-custody">{t.cus.del}</button>
+              </form>
+            </details>
+          )}
+          <span className={`chip big cs-${c.status}`}>{t.cus.st[c.status as keyof typeof t.cus.st]}</span>
+        </div>
       </div>
       {sp.err && <p className="alert error">{sp.err}</p>}
       {sp.ok && sp.ok !== "1" && <p className="alert ok">✓</p>}

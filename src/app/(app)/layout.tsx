@@ -4,6 +4,7 @@ import { dict, getLang } from "@/lib/i18n";
 import { Sidebar, type NavItem } from "@/components/Sidebar";
 import { LangSwitch } from "@/components/LangSwitch";
 import { Icon } from "@/components/Icon";
+import { SubmitGuard } from "@/components/SubmitGuard";
 import { setCompany, signOut } from "@/app/actions";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
@@ -37,6 +38,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
 
   return (
     <div className="shell">
+      <SubmitGuard saving={t.form.saving} />
       <Sidebar items={items} appName={t.appName} />
       <div className="main">
         <header className="topbar">

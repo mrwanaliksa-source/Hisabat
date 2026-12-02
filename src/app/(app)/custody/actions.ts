@@ -57,3 +57,12 @@ export async function settleCustody(_prev: SettleState, fd: FormData): Promise<S
   done(`/custody/${id}`, null, "settled");
   return {};
 }
+
+export async function deleteCustody(fd: FormData) {
+  const { supabase } = await getContext();
+  const id = s(fd, "id");
+  const { error } = await supabase.rpc("delete_custody", { p_id: id, p_reason: s(fd, "reason") });
+  revalidatePath("/cash"); revalidatePath("/cash/external");
+  if (error) done(`/custody/${id}`, error);
+  done("/custody", null, "deleted");
+}

@@ -60,6 +60,7 @@ export default async function CustodyPage({ searchParams }: { searchParams: SP }
     <div className="stack-lg">
       <h1 className="page-title">{t.cus.title}</h1>
       {sp.err && <p className="alert error">{sp.err}</p>}
+      {sp.ok === "deleted" && <p className="alert ok">✓ {t.cus.deleted}</p>}
 
       {awaiting.length > 0 && (
         <section className="card attention">
