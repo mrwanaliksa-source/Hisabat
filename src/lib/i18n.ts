@@ -222,6 +222,10 @@ const ar = {
     saved: "تم تسجيل الدفعة المقدمة", restFrom: "الباقي ({amount}) يتدفع من", usedOn: "اتخصمت من فواتير", notUsed: "لسه ما اتخصمتش من أي فاتورة.", delete: "حذف الدفعة", deleteNote: "بتتشال الدفعة وقيدها والسلفة بين الأجزاء لو فيه، والفلوس بترجع للبنك. لو اتخصم منها على فواتير، احذف الخصم من صفحة الفاتورة الأول.", payments: "دفعات", poolIs: "رصيد دفعات المورد ده بدون فواتير:", loanHint: "لو البنك فلوس جزء تاني غير المشروع اللي فوق (زي فلوس كرم على شغل الفاتح)، بتتسجل سلفة بين الجزءين أوتوماتيك.", appliedOk: "تم الخصم من الدفعة المقدمة",
   },
   exp: {
+    bulk: { btn: "إدخال بالجملة", t: "إدخال مصروفات بالجملة", d: "الزق القايمة (بيان + مبلغ في كل سطر)، واختار المشروع ومصدر الدفع — تتسجل كلها مرة واحدة، من غير ضريبة.",
+      paste: "القايمة", pasteHint: "كل سطر: البيان وبعده المبلغ — زي «فطور 60» أو منسوخة من Excel. السطور الفاضية بتتجاهل.", supplier: "المورد (لكل البنود)", supplierPh: "مصروفات متنوعة",
+      preview: "المراجعة", line: "#", desc: "البيان", amount: "المبلغ", total: "الإجمالي", lines: "بند", bad: "سطر مش مفهوم (ملقيتش مبلغ)", skip: "شيل",
+      save: "سجّل الكل", saved: "اتسجلوا", custodyLeft: "الباقي في العهدة", overCustody: "الإجمالي أكبر من الباقي في العهدة", fromCustody: "من عهدة" },
     extOpt: "من مصدر خارجي (حد من برا)", extWho: "مين اللي دفع", extWhoPh: "اكتب الاسم", extLoan: "تتحسب سلفة على الشركة (هنرجعهاله)",
     extHintLoan: "هيتسجل دين على الشركة باسمه ويظهر في «سلف علينا» لحد ما تسدده. البنك مش هيتأثر.",
     extHintGift: "هيتسجل تمويل مش هيترد (رأس مال) — مش دين ومش إيراد. البنك مش هيتأثر.", extPay: "دفع من مصدر خارجي",
@@ -237,6 +241,7 @@ const ar = {
     viewPhoto: "عرض الصورة", byPartner: "دفعها الشريك", byPartnerFrom: "من فلوس المشروع اللي مع", ofWhichAdv: "منها دفعة منتظرة فاتورة", edit: "تعديل المصروف", howPaid: "اتدفعت إزاي", supplierLocked: "المورد ده جاي من دفعاته أو التزامه اللي اخترته. لو هتكتب مورد تاني، الاختيار ده هيتلغي.", deletePayment: "حذف السداد ده", paymentDeleted: "تم حذف السداد", srcAdvance: "من دفعات المورد بدون فاتورة", editing: "تعديل مصروف متسجل", reason: "السبب", edited: "تم تعديل المصروف", deleted: "تم حذف المصروف", delete: "حذف المصروف", deleteConfirm: "متأكد — احذف المصروف وكل اللي اترتب عليه", deleteNote: "بيتشال المصروف وقيوده وسداده (بنك، عهدة، شريك، دفعة مقدمة) والسلفة بين الأجزاء لو فيه. البنك والعهدة والدفعات بترجع زي ما كانت، والسبب بيتسجل في سجل التدقيق.", editNote: "الحفظ هيلغي المصروف القديم وسداده ويسجله من جديد بالبيانات وطريقة الدفع اللي هنا. البنك والعهدة والدفعات بيتظبطوا لوحدهم.", ofWhichCus: "منها عهدة لم تُصفَّ", partnerReclaims: "الشريك هيسترجع ضريبة الفاتورة دي في إقراره (الضريبة مش هتتحسب تكلفة)", noVat: "بدون ضريبة", vatAuto: "تحسب تلقائيًا 15%",
   },
   cus: {
+    del: "مسح العهدة", delHint: "بيمسح العهدة دي وقيد صرفها (وأي رد نقدية). مش بيقبل لو عليها فواتير — امسحها الأول من المصروفات.", deleted: "اتمسحت العهدة",
     direct: "فتح عهدة (أدمن — من غير موافقات)", directHint: "العهدة بتتفتح وتتصرف على طول، والموظف يصفّيها عادي.", openNow: "فتح العهدة",
     holderPick: "مسؤول العهدة", date: "تاريخ الصرف", source: "تتصرف منين", directBy: "اتفتحت مباشرة بواسطة", fromOutside: "اتصرفت من برا",
     title: "العهد", request: "طلب عهدة", none: "لا توجد عهد.", amount: "المبلغ المطلوب", purpose: "الغرض من العهدة",
@@ -519,6 +524,10 @@ const en: Dict = {
     saved: "Advance recorded", restFrom: "The rest ({amount}) is paid from", usedOn: "Deducted on invoices", notUsed: "Not deducted on any invoice yet.", delete: "Delete payment", deleteNote: "Removes the payment, its entry and any loan between parts; the money returns to the account. If it was deducted on invoices, remove those deductions on the invoice page first.", payments: "payments", poolIs: "This supplier's payments without invoices:", loanHint: "If the account holds another part's money than the project above (e.g. Kram's money on Al-Fatih's works), a loan between the parts is recorded automatically.", appliedOk: "Deducted from the advance",
   },
   exp: {
+    bulk: { btn: "Bulk entry", t: "Bulk expense entry", d: "Paste the list (description + amount per line), pick the project and how it was paid — all recorded at once, without VAT.",
+      paste: "List", pasteHint: "Each line: description then amount — e.g. “Breakfast 60”, or copied from Excel. Empty lines are ignored.", supplier: "Supplier (all lines)", supplierPh: "Sundry expenses",
+      preview: "Review", line: "#", desc: "Description", amount: "Amount", total: "Total", lines: "lines", bad: "Can't read this line (no amount)", skip: "Remove",
+      save: "Record all", saved: "recorded", custodyLeft: "Left in custody", overCustody: "Total exceeds what's left in the custody", fromCustody: "From custody" },
     extOpt: "From an outside source (someone else)", extWho: "Who paid", extWhoPh: "Type the name", extLoan: "Counts as a loan to the company (to be repaid)",
     extHintLoan: "Recorded as a debt in their name under “Loans we owe” until repaid. Bank is not affected.",
     extHintGift: "Recorded as non-repayable funding (equity) — not a debt, not income. Bank is not affected.", extPay: "Pay from an outside source",
@@ -534,6 +543,7 @@ const en: Dict = {
     viewPhoto: "View photo", byPartner: "Paid by the partner", byPartnerFrom: "From the project money held by", ofWhichAdv: "incl. payments awaiting invoice", edit: "Edit expense", howPaid: "How it was paid", supplierLocked: "This supplier comes from the advances or commitment you picked. Typing another supplier clears that choice.", deletePayment: "Delete this payment", paymentDeleted: "Payment deleted", srcAdvance: "From the supplier's payments without invoice", editing: "Editing a recorded expense", reason: "Reason", edited: "Expense updated", deleted: "Expense deleted", delete: "Delete expense", deleteConfirm: "I am sure — delete the expense and everything it caused", deleteNote: "Removes the expense, its entries, its payment (bank, custody, partner, advance) and any loan between parts. Balances return to what they were; the reason is kept in the audit log.", editNote: "Saving cancels the old expense and its payment and records it again with the data and payment method here. Balances adjust automatically.", ofWhichCus: "incl. custody not yet settled", partnerReclaims: "The partner reclaims this invoice's VAT in its return (VAT is not a cost)", noVat: "No VAT", vatAuto: "Calculated automatically at 15%",
   },
   cus: {
+    del: "Delete custody", delHint: "Removes this custody with its payout entry (and any cash return). Not allowed if invoices were settled on it — delete those first.", deleted: "Custody deleted",
     direct: "Open custody (admin — no approvals)", directHint: "The custody opens and is disbursed right away; the holder settles it as usual.", openNow: "Open custody",
     holderPick: "Custody holder", date: "Disbursed on", source: "Paid from", directBy: "Opened directly by", fromOutside: "Paid from outside",
     title: "Custody", request: "Request custody", none: "No custody yet.", amount: "Amount requested", purpose: "Purpose",

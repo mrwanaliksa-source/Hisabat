@@ -5,7 +5,7 @@ import { getContext, canManage } from "@/lib/context";
 import { dict, getLang, money } from "@/lib/i18n";
 import { Icon } from "@/components/Icon";
 
-export default async function ExpensesPage({ searchParams }: { searchParams: Promise<{ unpaid?: string; ok?: string; err?: string; supplier?: string }> }) {
+export default async function ExpensesPage({ searchParams }: { searchParams: Promise<{ unpaid?: string; ok?: string; err?: string; supplier?: string; n?: string }> }) {
   const sp = await searchParams;
   const lang = await getLang();
   const t = dict(lang);
@@ -58,10 +58,12 @@ export default async function ExpensesPage({ searchParams }: { searchParams: Pro
         <h1 className="page-title">{t.exp.title}</h1>
         <div className="actions">
           {manager && <Link href="/purchases/suppliers" className="btn ghost">{t.sup.btn}</Link>}
+          <Link href="/purchases/bulk" className="btn soft" data-act="bulk">{t.exp.bulk.btn}</Link>
           <Link href="/purchases/advance/new" className="btn soft">{t.adv.new}</Link>
           <Link href="/purchases/new" className="btn primary"><Icon name="camera" /> {t.exp.new}</Link>
         </div>
       </div>
+      {sp.ok === "bulk" && <p className="alert ok">✓ {sp.n} {t.exp.bulk.saved}</p>}
       {sp.ok === "advance" && <p className="alert ok">✓ {t.adv.saved}</p>}
       {sp.err && <p className="alert error">{sp.err}</p>}
       {(sp.ok === "deleted" || sp.ok === "advDeleted") && <p className="alert ok">✓ {t.exp.deleted}</p>}
