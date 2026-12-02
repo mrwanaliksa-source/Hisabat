@@ -408,3 +408,8 @@ details.inline-menu .pop { position: absolute; inset-inline-end: 0; top: calc(10
 .tabs a:hover { opacity: 1; background: rgba(0,0,0,.03); }
 .tabs a.on { opacity: 1; color: var(--teal); border-bottom-color: var(--teal); }
 .desc-cell { max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* saving state (SubmitGuard) */
+button.is-saving { opacity: .75; cursor: progress; pointer-events: none; }
+.spin { display: inline-block; width: .9em; height: .9em; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: spin .7s linear infinite; vertical-align: -2px; }
+@keyframes spin { to { transform: rotate(360deg); } }
